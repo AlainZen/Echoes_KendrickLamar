@@ -1,0 +1,280 @@
+/* =========================
+   GENERATOR SECTION
+   ========================= */
+.generator {
+  padding: 8rem 0;
+  background: #000;
+}
+
+.generator-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  margin-top: 3rem;
+}
+
+.generator-intro {
+  color: #999;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+.control-panel {
+  margin-top: 2rem;
+}
+
+.vhs-display {
+  background: #0a0a0a;
+  border: 2px solid #333;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+}
+
+.vhs-display p {
+  margin: 0.5rem 0;
+}
+
+.blink {
+  animation: blink 1s infinite;
+  color: #f00;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+#styleSelect {
+  width: 100%;
+  padding: 1rem;
+  background: #0a0a0a;
+  color: #e8ffe8;
+  border: 2px solid #333;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#styleSelect:hover,
+#styleSelect:focus {
+  border-color: #5cffc6;
+  background: #111;
+  outline: none;
+  box-shadow: 0 0 10px rgba(92, 255, 198, 0.2);
+}
+
+#styleSelect option {
+  background: #0a0a0a;
+  color: #e8ffe8;
+  padding: 0.5rem;
+}
+
+.generate-btn,
+.download-btn {
+  width: 100%;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.generate-btn {
+  padding: 1.5rem;
+  background: #fff;
+  color: #000;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: bold;
+  position: relative;
+  overflow: hidden;
+}
+
+.generate-btn.btn-glitching {
+  animation: glitch 0.25s steps(2, end);
+}
+
+.generate-btn:hover {
+  background: #000;
+  color: #fff;
+  border: 2px solid #fff;
+}
+
+.generate-btn:active {
+  transform: scale(0.98);
+  animation: glitch 0.2s;
+}
+
+.generate-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.generate-btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.generate-btn .btn-text {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-glitch {
+  display: none;
+}
+
+.loading {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.loading-bar {
+  width: 100%;
+  height: 4px;
+  background: #222;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.loading-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  animation: loading 2s linear infinite;
+}
+
+@keyframes loading {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+.loading p {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* =========================
+   RESULT SECTION
+   ========================= */
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.result-frame {
+  border: 3px solid #333;
+  background: #0a0a0a;
+  overflow: hidden;
+}
+
+.result-header,
+.result-footer {
+  padding: 0.8rem 1.5rem;
+  background: #000;
+  border-bottom: 2px solid #333;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #666;
+  letter-spacing: 0.1em;
+}
+
+.result-footer {
+  border-bottom: none;
+  border-top: 2px solid #333;
+}
+
+.result-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.result-image::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.3);
+  animation: tracking 8s linear infinite;
+}
+
+@keyframes tracking {
+  0% {
+    top: 0;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+.result-image canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter:
+    grayscale(1)
+    contrast(1.3)
+    blur(0.3px);
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+  font-size: 1.2rem;
+  letter-spacing: 0.2em;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(0,0,0,0.6));
+  pointer-events: none;
+}
+
+.download-btn {
+  padding: 1rem;
+  background: transparent;
+  color: #fff;
+  border: 2px solid #333;
+  font-size: 1rem;
+}
+
+.download-btn:hover {
+  border-color: #fff;
+  background: #fff;
+  color: #000;
+}

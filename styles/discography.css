@@ -1,0 +1,143 @@
+/* =========================
+   DISCOGRAPHY SECTION
+   ========================= */
+.discography {
+  padding: 8rem 0;
+  background: #000;
+}
+
+.albums-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 3rem;
+  margin-top: 3rem;
+}
+
+.album-card {
+  text-align: center;
+  transition: transform 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.album-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), 0 0 18px rgba(92, 255, 198, 0.18);
+}
+
+.album-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.05) 50%,
+      transparent 70%);
+  transform: rotate(45deg);
+  transition: 0.6s;
+  opacity: 0;
+}
+
+.album-card:hover::before {
+  opacity: 1;
+  left: 100%;
+}
+
+.album-cover {
+  width: 100%;
+  aspect-ratio: 1;
+  background:
+    linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+  border: 3px solid #333;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  margin-bottom: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  filter: contrast(1.2);
+  background-size: cover;
+  background-position: center;
+}
+
+.album-cover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.75) 100%),
+    repeating-linear-gradient(0deg,
+      rgba(255, 255, 255, 0.03),
+      rgba(255, 255, 255, 0.03) 2px,
+      transparent 2px,
+      transparent 4px);
+}
+
+.album-year {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #e8ffe8;
+  letter-spacing: 0.2em;
+  z-index: 1;
+  padding: 0.9rem 1.1rem;
+  background: rgba(0, 0, 0, 0.55);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.album-gkmc {
+  background-image: url('https://i.scdn.co/image/ab67616d0000b273d58e537cea05c2156792c53d');
+}
+
+.album-tpab {
+  background-image: url('https://i.scdn.co/image/ab67616d0000b273cdb645498cd3d8a2db4d05e1');
+}
+
+.album-damn {
+  background-image: url('https://i.scdn.co/image/ab67616d0000b2738b52c6b9bc4e43d873869699');
+}
+
+.album-morale {
+  background-image: url('https://i.scdn.co/image/ab67616d00001e022e02117d76426a08ac7c174f');
+}
+
+.album-echoes {
+  background: repeating-linear-gradient(45deg,
+      #000,
+      #111 10px,
+      #222 10px,
+      #111 20px);
+  position: relative;
+}
+
+.album-echoes::after {
+  content: "NO SIGNAL";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(255, 255, 255, 0.2);
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1.5rem;
+  letter-spacing: 0.2rem;
+  white-space: nowrap;
+}
+
+.album-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  color: #fff;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+}
+
+.album-desc {
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.6;
+}

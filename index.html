@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KENDRICK LAMAR — ECHOES.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['"Courier New"', 'Courier', 'monospace'],
+          },
+          colors: {
+            'vhs-black': '#000',
+            'vhs-dark': '#0a0a0a',
+            'vhs-gray': '#333',
+            'vhs-light': '#e0e0e0',
+            'vhs-accent': '#5cffc6',
+          },
+          animation: {
+            'glitch': 'glitch 0.3s infinite',
+            'timestamp-glow': 'timestampGlow 2s ease-in-out infinite',
+            'scanline': 'scanline 8s linear infinite',
+            'noise': 'noise 0.2s infinite',
+            'tracking': 'trackingMove 8s linear infinite',
+            'loading': 'loading 2s linear infinite',
+            'pulse-slow': 'pulse 1.5s ease-in-out infinite',
+          },
+          keyframes: {
+             glitch: {
+              '0%, 100%': { transform: 'translate(0)' },
+              '20%': { transform: 'translate(-2px, 2px)' },
+              '40%': { transform: 'translate(-2px, -2px)' },
+              '60%': { transform: 'translate(2px, 2px)' },
+              '80%': { transform: 'translate(2px, -2px)' },
+            },
+            timestampGlow: {
+              '0%, 100%': { textShadow: '0 0 5px rgba(255, 0, 0, 0.5)' },
+              '50%': { textShadow: '0 0 15px rgba(255, 0, 0, 0.8)' },
+            },
+            scanline: {
+              '0%': { transform: 'translateY(0)' },
+              '100%': { transform: 'translateY(4px)' },
+            },
+            noise: {
+              '0%, 100%': { transform: 'translate(0, 0)' },
+              '10%': { transform: 'translate(-5%, -5%)' },
+              '20%': { transform: 'translate(-10%, 5%)' },
+              '30%': { transform: 'translate(5%, -10%)' },
+              '40%': { transform: 'translate(-5%, 15%)' },
+              '50%': { transform: 'translate(-10%, 5%)' },
+              '60%': { transform: 'translate(15%, 0)' },
+              '70%': { transform: 'translate(0, 10%)' },
+              '80%': { transform: 'translate(-15%, 0)' },
+              '90%': { transform: 'translate(10%, 5%)' },
+            },
+            trackingMove: {
+              '0%': { top: '-10%', opacity: '0' },
+              '50%': { opacity: '0.2' },
+              '100%': { top: '110%', opacity: '0' },
+            },
+            loading: {
+              '0%': { left: '-100%' },
+              '100%': { left: '100%' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .vhs-overlay {
+      background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15) 1px, transparent 1px, transparent 2px);
+    }
+    .scanlines-bg {
+      background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.2) 50%);
+      background-size: 100% 4px;
+    }
+    .noise-bg {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.4'/%3E%3C/svg%3E");
+    }
+    
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px; height: 24px; background: #0a0a0a; cursor: pointer;
+      border: 2px solid #e8ffe8; box-shadow: 0 0 5px #e8ffe8; transition: all 0.2s ease;
+    }
+    input[type=range]::-webkit-slider-thumb:hover {
+      background: #e8ffe8; border-color: #5cffc6; box-shadow: 0 0 15px #5cffc6;
+    }
+    
+    body * { cursor: none !important; }
+    
+    .album-shine::before {
+      content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+      background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.05) 50%, transparent 70%);
+      transform: rotate(45deg); transition: 0.6s; opacity: 0;
+    }
+    .group:hover .album-shine::before { opacity: 1; left: 100%; }
+
+    .album-cover-overlay::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.75) 100%), 
+                  repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.03) 2px, transparent 2px, transparent 4px);
+    }
+    
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px;
+      background: #fff; transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+    
+    .stat-shine::after {
+      content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transition: 0.6s; opacity: 0;
+    }
+    .stat-shine:hover::after { left: 100%; opacity: 1; }
+    
+    .btn-pulse::before {
+      content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0;
+      background: rgba(255,255,255,0.3); border-radius: 50%;
+      transform: translate(-50%, -50%); transition: width 0.6s, height 0.6s;
+    }
+    .btn-pulse:hover::before { width: 300px; height: 300px; }
+  </style>
+</head>
+<body class="bg-vhs-black text-vhs-light font-mono leading-relaxed overflow-x-hidden relative">
+
+  <div class="vhs-overlay fixed inset-0 z-[9999] opacity-30 pointer-events-none"></div>
+  <div class="scanlines text-transparent fixed inset-0 z-[9998] pointer-events-none animate-scanline scanlines-bg"></div>
+  <div class="noise fixed -top-1/2 -left-1/2 w-[200%] h-[200%] z-[9997] pointer-events-none opacity-[0.03] animate-noise noise-bg"></div>
+  <div class="tracking-line fixed top-0 left-0 w-full h-[10px] bg-white/10 shadow-[0_0_20px_rgba(255,255,255,0.15)] z-[9996] pointer-events-none animate-tracking opacity-15 blur-[2px]"></div>
+
+
+  <nav class="nav fixed top-0 w-full bg-black/90 backdrop-blur-sm border-b-2 border-vhs-gray px-8 py-4 flex justify-between items-center z-[1000]">
+    <div class="nav-logo text-2xl font-bold tracking-[0.3em] text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]">K.DOT</div>
+    <div class="nav-links flex gap-8">
+      <a href="#hero" class="nav-link text-gray-400 no-underline text-sm tracking-widest transition-all duration-300 relative hover:text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.8)]">HOME</a>
+      <a href="#bio" class="nav-link text-gray-400 no-underline text-sm tracking-widest transition-all duration-300 relative hover:text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.8)]">BIO</a>
+      <a href="#discography" class="nav-link text-gray-400 no-underline text-sm tracking-widest transition-all duration-300 relative hover:text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.8)]">DISCOGRAPHY</a>
+      <a href="#generator" class="nav-link text-gray-400 no-underline text-sm tracking-widest transition-all duration-300 relative hover:text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.8)]">GENERATOR</a>
+    </div>
+  </nav>
+  <div class="nav-progress fixed top-[64px] left-0 w-full h-[3px] bg-white/5 z-[999]">
+    <div class="nav-progress-fill w-0 h-full bg-gradient-to-r from-white via-gray-500 to-white shadow-[0_0_12px_rgba(255,255,255,0.4)] transition-[width] duration-100 ease-linear"></div>
+  </div>
+
+
+  <section id="hero" class="hero min-h-screen flex items-center justify-center text-center relative bg-gradient-to-b from-black via-[#111] to-black pt-20">
+    <div class="hero-container relative z-10">
+      <div class="glitch-text relative inline-block group" data-text="ECHOES.">
+        <h1 class="text-[clamp(3rem,10vw,8rem)] font-black tracking-[0.3em] text-white drop-shadow-[0_0_20px_rgba(255,50,50,0.6)] mb-4 group-hover:animate-glitch">ECHOES.</h1>
+      </div>
+      <p class="hero-subtitle text-[clamp(0.9rem,2vw,1.2rem)] tracking-[0.5em] text-gray-500 my-8 uppercase">/// JUNE 17, 2026 • THE LOST TAPES ///</p>
+      <div class="hero-vhs-bar flex justify-center gap-12 mt-12 text-base text-gray-500 tracking-widest">
+        <span class="py-2 px-4 border border-vhs-gray bg-white/[0.03]">REC ●</span>
+        <span class="py-2 px-4 border border-vhs-gray bg-white/[0.03]">SP</span>
+        <span class="py-2 px-4 border border-vhs-gray bg-white/[0.03]">00:00:00</span>
+        <span class="py-2 px-4 border border-vhs-gray bg-white/[0.03]">STEREO</span>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="bio" class="bio py-32 bg-vhs-dark">
+    <div class="container mx-auto px-8 max-w-[1200px]">
+      <h2 class="section-title text-[clamp(2rem,5vw,3.5rem)] tracking-[0.2em] mb-12 text-white text-center drop-shadow-[0_0_20px_rgba(255,255,255,0.3)]">/// ABOUT ECHOES.</h2>
+      <div class="bio-content grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-16 mt-8">
+        <div class="bio-text leading-loose">
+          <p class="timestamp text-sm text-gray-500 font-mono mb-4 animate-timestamp-glow drop-shadow-[0_0_5px_rgba(255,0,0,0.5)]">[ARCHIVE: RECOVERED]</p>
+          <p class="mb-6 text-[#b0b0b0]">
+            <strong>ECHOES.</strong><br>
+            SORTIE MONDIALE : 17 JUIN 2026
+          </p>
+          <p class="mb-6 text-[#b0b0b0]">
+            Exhumé des archives personnelles de pgLang, "ECHOES." est une collection de pistes perdues, d'enregistrements bruts et de souvenirs magnétiques.
+          </p>
+          <p class="mb-6 text-[#b0b0b0]">
+            Kendrick revisite ses propres fantômes à travers le prisme de la distorsion analogique. Un voyage sonore à travers les fréquences oubliées de Compton, où chaque glitch raconte une vérité dissimulée.
+          </p>
+          <p class="awards mt-8 p-6 border-2 border-vhs-gray bg-white/[0.02] text-white leading-loose">
+            → PRODUCED BY Sounwave & The Alchemist
+          </p>
+        </div>
+        <div class="bio-stats flex flex-col gap-8">
+          <div class="stat-box stat-shine p-8 border-2 border-vhs-gray bg-white/[0.02] text-center flex flex-col gap-4 relative overflow-hidden">
+            <span class="stat-number text-5xl font-bold text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.5)]">12</span>
+            <span class="stat-label text-xs tracking-widest text-gray-500">UNRELEASED TRACKS</span>
+          </div>
+          <div class="stat-box stat-shine p-8 border-2 border-vhs-gray bg-white/[0.02] text-center flex flex-col gap-4 relative overflow-hidden">
+            <span class="stat-number text-5xl font-bold text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.5)]">2026</span>
+            <span class="stat-label text-xs tracking-widest text-gray-500">RELEASE DATE</span>
+          </div>
+          <div class="stat-box stat-shine p-8 border-2 border-vhs-gray bg-white/[0.02] text-center flex flex-col gap-4 relative overflow-hidden">
+            <span class="stat-number text-5xl font-bold text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.5)]">∞</span>
+            <span class="stat-label text-xs tracking-widest text-gray-500">IMPACT</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="discography" class="discography py-32 bg-black">
+    <div class="container mx-auto px-8 max-w-[1200px]">
+      <h2 class="section-title text-[clamp(2rem,5vw,3.5rem)] tracking-[0.2em] mb-12 text-white text-center drop-shadow-[0_0_20px_rgba(255,255,255,0.3)]">/// DISCOGRAPHY</h2>
+      <div class="albums-grid grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-12 mt-12">
+        
+        <div class="album-card group text-center transition-transform duration-300 relative overflow-hidden hover:-translate-y-2 hover:shadow-[0_12px_28px_rgba(0,0,0,0.35),0_0_18px_rgba(92,255,198,0.18)]">
+          <div class="album-shine absolute inset-0 pointer-events-none"></div>
+          <div class="album-cover album-cover-overlay w-full aspect-square border-[3px] border-vhs-gray flex items-end justify-start mb-6 relative overflow-hidden contrast-[1.2] bg-cover bg-center" style="background-image: url('https://i.scdn.co/image/ab67616d0000b273d58e537cea05c2156792c53d');">
+            <div class="album-year text-2xl font-bold text-vhs-light/90 tracking-widest z-10 px-5 py-3.5 bg-black/55 border-t border-white/10">2012</div>
+          </div>
+          <h3 class="text-xl mb-2 text-white tracking-wide leading-snug">good kid,<br>m.A.A.d city</h3>
+          <p class="album-desc text-sm text-gray-500 leading-normal">Un film sonore autobiographique explorant Compton</p>
+        </div>
+
+        <div class="album-card group text-center transition-transform duration-300 relative overflow-hidden hover:-translate-y-2 hover:shadow-[0_12px_28px_rgba(0,0,0,0.35),0_0_18px_rgba(92,255,198,0.18)]">
+          <div class="album-shine absolute inset-0 pointer-events-none"></div>
+          <div class="album-cover album-cover-overlay w-full aspect-square border-[3px] border-vhs-gray flex items-end justify-start mb-6 relative overflow-hidden contrast-[1.2] bg-cover bg-center" style="background-image: url('https://i.scdn.co/image/ab67616d0000b273cdb645498cd3d8a2db4d05e1');">
+            <div class="album-year text-2xl font-bold text-vhs-light/90 tracking-widest z-10 px-5 py-3.5 bg-black/55 border-t border-white/10">2015</div>
+          </div>
+          <h3 class="text-xl mb-2 text-white tracking-wide leading-snug">To Pimp a<br>Butterfly</h3>
+          <p class="album-desc text-sm text-gray-500 leading-normal">Jazz, funk et conscience politique révolutionnaire</p>
+        </div>
+
+        <div class="album-card group text-center transition-transform duration-300 relative overflow-hidden hover:-translate-y-2 hover:shadow-[0_12px_28px_rgba(0,0,0,0.35),0_0_18px_rgba(92,255,198,0.18)]">
+           <div class="album-shine absolute inset-0 pointer-events-none"></div>
+          <div class="album-cover album-cover-overlay w-full aspect-square border-[3px] border-vhs-gray flex items-end justify-start mb-6 relative overflow-hidden contrast-[1.2] bg-cover bg-center" style="background-image: url('https://i.scdn.co/image/ab67616d0000b2738b52c6b9bc4e43d873869699');">
+            <div class="album-year text-2xl font-bold text-vhs-light/90 tracking-widest z-10 px-5 py-3.5 bg-black/55 border-t border-white/10">2017</div>
+          </div>
+          <h3 class="text-xl mb-2 text-white tracking-wide leading-snug">DAMN.</h3>
+          <p class="album-desc text-sm text-gray-500 leading-normal">Prix Pulitzer - Introspection et dualité</p>
+        </div>
+
+        <div class="album-card group text-center transition-transform duration-300 relative overflow-hidden hover:-translate-y-2 hover:shadow-[0_12px_28px_rgba(0,0,0,0.35),0_0_18px_rgba(92,255,198,0.18)]">
+           <div class="album-shine absolute inset-0 pointer-events-none"></div>
+          <div class="album-cover album-cover-overlay w-full aspect-square border-[3px] border-vhs-gray flex items-end justify-start mb-6 relative overflow-hidden contrast-[1.2] bg-cover bg-center" style="background-image: url('https://i.scdn.co/image/ab67616d00001e022e02117d76426a08ac7c174f');">
+            <div class="album-year text-2xl font-bold text-vhs-light/90 tracking-widest z-10 px-5 py-3.5 bg-black/55 border-t border-white/10">2022</div>
+          </div>
+          <h3 class="text-xl mb-2 text-white tracking-wide leading-snug">Mr. Morale &<br>The Big Steppers</h3>
+          <p class="album-desc text-sm text-gray-500 leading-normal">Thérapie collective et guérison transgénérationnelle</p>
+        </div>
+
+        <div class="album-card group text-center transition-transform duration-300 relative overflow-hidden hover:-translate-y-2 hover:shadow-[0_12px_28px_rgba(0,0,0,0.35),0_0_18px_rgba(92,255,198,0.18)]">
+           <div class="album-shine absolute inset-0 pointer-events-none"></div>
+          <div class="album-cover w-full aspect-square border-[3px] border-vhs-gray flex items-end justify-start mb-6 relative overflow-hidden contrast-[1.2] bg-[repeating-linear-gradient(45deg,#000,#111_10px,#222_10px,#111_20px)]">
+             <div class="absolute inset-0 flex items-center justify-center text-white/30 text-[1.1rem] tracking-[0.15rem] whitespace-pre text-center leading-[1.8] font-mono pointer-events-none content-['NO_SIGNAL\A▼_GENERATE_BELOW_▼']">NO SIGNAL<br>▼ GENERATE BELOW ▼</div>
+            <div class="album-year text-2xl font-bold text-vhs-light/90 tracking-widest z-10 px-5 py-3.5 bg-black/55 border-t border-white/10">2026</div>
+          </div>
+          <h3 class="text-xl mb-2 text-white tracking-wide leading-snug">ECHOES.<br>(THE LOST TAPES)</h3>
+          <p class="album-desc text-sm text-gray-500 leading-normal">Archives retrouvées - La mémoire déformée par le temps</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="generator" class="generator py-32 bg-black">
+    <div class="container mx-auto px-8 max-w-[1200px]">
+      <h2 class="section-title text-[clamp(2rem,5vw,3.5rem)] tracking-[0.2em] mb-12 text-white text-center drop-shadow-[0_0_20px_rgba(255,255,255,0.3)]">/// GENERATE YOUR "ECHOES." COVER</h2>
+      
+      <div class="generator-content grid grid-cols-1 lg:grid-cols-2 gap-16 mt-12">
+        <div class="generator-controls">
+          <p class="generator-intro text-gray-400 leading-loose mb-8">
+            Générez votre propre version de la pochette de <strong>ECHOES.</strong>
+          </p>
+          
+          <div class="control-panel mt-8">
+            <div class="style-selector mb-6">
+              <label for="styleSlider" class="block mb-2 text-sm text-gray-400 tracking-wider">STYLE:</label>
+              <input type="range" id="styleSlider" min="0" max="1" step="0.01" value="0" class="w-full h-[12px] bg-vhs-dark border-2 border-vhs-gray outline-none mb-2 transition-all duration-300 hover:border-vhs-accent hover:shadow-[0_0_10px_rgba(92,255,198,0.2)] appearance-none">
+              <div class="slider-labels flex justify-between text-gray-500 text-xs tracking-widest">
+                <span>DARKER</span>
+                <span>LIGHTER</span>
+              </div>
+            </div>
+
+            <div class="style-selector mb-6">
+              <label for="shapeSelect" class="block mb-2 text-sm text-gray-400 tracking-wider">DESIGN:</label>
+              <select id="shapeSelect" class="style-dropdown w-full p-4 bg-vhs-dark text-vhs-light border-2 border-vhs-gray font-mono text-sm tracking-widest cursor-pointer transition-all duration-300 hover:border-vhs-accent hover:bg-[#111] hover:shadow-[0_0_10px_rgba(92,255,198,0.2)] focus:outline-none focus:border-vhs-accent">
+                <option value="scatter" class="bg-vhs-dark p-2">FRAGMENTS</option>
+                <option value="circle" class="bg-vhs-dark p-2">VINYL</option>
+              </select>
+            </div>
+            
+            <button id="generate" class="generate-btn btn-pulse w-full p-6 bg-white text-black border-none text-lg font-bold tracking-[0.2em] cursor-pointer transition-all duration-300 relative overflow-hidden hover:bg-black hover:text-white hover:border-2 hover:border-white active:scale-95 active:animate-glitch">
+              <span class="btn-text relative z-10">▶ GENERATE COVER</span>
+              <span class="btn-glitch hidden">▶ GENERATE COVER</span>
+            </button>
+
+            <div class="loading mt-8 text-center" id="loading" style="display: none;">
+              <div class="loading-bar w-full h-1 bg-[#222] relative overflow-hidden mb-4 rounded-sm">
+                <div class="absolute top-0 left-0 w-full h-full bg-white animate-loading"></div>
+              </div>
+              <p class="animate-pulse-slow">GENERATING VHS AESTHETIC...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="result flex flex-col gap-8">
+          <div class="result-frame border-[3px] border-vhs-gray bg-vhs-dark overflow-hidden">
+            <div class="result-header p-3 px-6 bg-black border-b-[2px] border-vhs-gray flex justify-between text-xs text-gray-500 tracking-widest">
+              <span>◉ REC</span>
+              <span>SP</span>
+              <span id="timestamp" class="animate-timestamp-glow">00:00:00</span>
+            </div>
+            <div class="result-image relative w-full aspect-square bg-black flex items-center justify-center">
+              <canvas id="coverCanvas" width="1024" height="1024" class="w-full h-full object-cover block grayscale contrast-[1.3] blur-[0.3px]"></canvas>
+              <div class="absolute top-0 left-0 w-full h-[2px] bg-white/30 animate-tracking z-10 pointer-events-none"></div>
+              <div class="placeholder absolute inset-0 flex items-center justify-center text-vhs-gray text-xl tracking-widest text-center bg-gradient-to-br from-white/[0.02] to-black/60 pointer-events-none" id="placeholder">
+                <p>█▓▒░ READY TO RENDER ░▒▓█</p>
+              </div>
+            </div>
+            <div class="result-footer p-3 px-6 bg-black border-t-[2px] border-vhs-gray flex justify-between text-xs text-gray-500 tracking-widest">
+              <span>KENDRICK LAMAR</span>
+              <span>1024x1024</span>
+            </div>
+          </div>
+          
+          <button id="download" class="download-btn w-full p-4 bg-transparent text-white border-2 border-vhs-gray text-base tracking-[0.2em] cursor-pointer transition-all duration-300 hover:bg-white hover:text-black hover:border-white" style="display: none;">
+            ⬇ DOWNLOAD COVER
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="gallery py-32 bg-vhs-dark">
+    <div class="container mx-auto px-8 max-w-[1200px]">
+      <h2 class="section-title text-[clamp(2rem,5vw,3.5rem)] tracking-[0.2em] mb-12 text-white text-center drop-shadow-[0_0_20px_rgba(255,255,255,0.3)]">/// COVER GALLERY</h2>
+      <p class="gallery-intro text-center text-gray-500 tracking-widest mb-8">Historique des rendus générés.</p>
+      <div class="gallery-grid grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-6 mb-8" id="galleryGrid">
+      </div>
+      <div class="gallery-actions flex justify-center">
+        <button id="clearGallery" class="download-btn px-8 py-4 bg-transparent text-white border-2 border-vhs-gray text-base tracking-[0.2em] cursor-pointer transition-all duration-300 hover:bg-white hover:text-black hover:border-white">✕ Vider la galerie</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer py-12 bg-black border-t-2 border-vhs-gray text-center">
+    <div class="container mx-auto px-8 max-w-[1200px]">
+      <p class="text-gray-500 text-xs tracking-widest my-2">/// K.DOT ECHOES. COVER GENERATOR ///</p>
+    </div>
+  </footer>
+
+  <script src="scripts/main.js"></script>
+  <script src="scripts/effects.js"></script>
+</body>
+</html>

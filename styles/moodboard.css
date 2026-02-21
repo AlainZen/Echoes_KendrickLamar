@@ -1,0 +1,80 @@
+/* =========================
+   MOODBOARD SECTION
+   ========================= */
+.moodboard {
+  padding: 8rem 0;
+  background: #0a0a0a;
+}
+
+.moodboard-intro {
+  text-align: center;
+  color: #888;
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  line-height: 2;
+  margin-bottom: 4rem;
+}
+
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+.mood-item {
+  text-align: center;
+}
+
+.mood-box,
+.keyword {
+  border: 2px solid #333;
+  background: rgba(255, 255, 255, 0.02);
+  transition: all 0.3s ease;
+}
+
+.mood-box {
+  padding: 3rem 1rem;
+}
+
+.mood-box:hover {
+  border-color: #666;
+  background: rgba(255, 255, 255, 0.05);
+  transform: scale(1.05);
+}
+
+.mood-icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.mood-box p {
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  color: #666;
+}
+
+.keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.keyword {
+  padding: 0.5rem 1.5rem;
+  border-width: 1px;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: #888;
+  transform: translateZ(0);
+}
+
+.keyword:hover {
+  border-color: #fff;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px) scale(1.05);
+}
